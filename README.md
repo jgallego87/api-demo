@@ -9,11 +9,11 @@ npm ci
 npm start
 ```
 
-La API responde JSON en `/` y en `/health`. El Dockerfile usa dos etapas y deja solo Node.js, dependencias de producción y el código de la API en la imagen final.
+La API responde JSON en `/` y en `/health`. El Dockerfile usa dos etapas. La imagen final contiene Node.js, el manifiesto de la app, el código y las dependencias de producción si las hubiera.
 
 ## Gatekeeper Trivy
 
-Para demostrar el bloqueo, cambiar temporalmente ambas líneas `FROM node:22-alpine` del Dockerfile a `FROM node:14-alpine`, enviar el cambio a `main` y revisar la ejecución de Actions. El workflow debe detenerse en `Block images with critical vulnerabilities`; el paso de login/publicación queda después del escaneo y no se ejecuta. Luego restaurar `node:22-alpine` y hacer push para dejar la rama principal segura. La ejecución fallida permanece en el historial de Actions.
+Para demostrar el bloqueo, cambiar temporalmente la línea `FROM node:22-alpine AS production` del Dockerfile a `FROM node:14-alpine AS production`, enviar el cambio a `main` y revisar la ejecución de Actions. El workflow debe detenerse en `Block images with critical vulnerabilities`; el paso de login/publicación queda después del escaneo y no se ejecuta. Luego restaurar `node:22-alpine` y hacer push para dejar la rama principal segura. La ejecución fallida permanece en el historial de Actions.
 
 ## GHCR
 
