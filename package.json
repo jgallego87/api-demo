@@ -1,0 +1,12 @@
+{
+  "name": "api-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Node.js service demonstrating centralized CI",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
