@@ -1,0 +1,22 @@
+name: API demo CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    permissions:
+      contents: read
+      packages: write
+    uses: jgallego87/ci-central/.github/workflows/secure-container.yml@main
+    with:
+      image-name: api-demo
+    secrets:
+      registry-token: ${{ secrets.GITHUB_TOKEN }}
