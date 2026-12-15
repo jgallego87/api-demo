@@ -13,7 +13,7 @@ La API responde JSON en `/` y en `/health`. El Dockerfile usa dos etapas. La ima
 
 ## Gatekeeper Trivy
 
-Para demostrar el bloqueo, cambiar temporalmente la línea `FROM node:22-alpine AS production` del Dockerfile a `FROM node:14-alpine AS production` y comentar también el `RUN` que elimina npm en la etapa productiva. Así Trivy inspecciona las dependencias antiguas incluidas con esa base. Enviar el cambio a `main` y revisar la ejecución: debe detenerse en `Block images with critical vulnerabilities`, antes del login/publicación. Luego restaurar la base Node 22 y el paso que elimina npm, y hacer push para dejar `main` segura. La ejecución fallida permanece en el historial de Actions.
+Para demostrar el bloqueo con la base de vulnerabilidades vigente, cambiar temporalmente la etapa productiva a `FROM node:14-alpine AS production`. Agregar al final de la etapa `build` `RUN npm install --no-save --ignore-scripts --no-audit --no-fund cross-spawn@7.0.6` y copiar sus paquetes a la etapa productiva con `COPY --from=build /app/node_modules /app/node_modules`. Enviar el cambio a `main`: Trivy debe detenerse en `Block images with critical vulnerabilities` y no publicar la imagen. Luego restaurar el Dockerfile original y hacer push para dejar `main` segura. La ejecución fallida queda en Actions.
 
 ## GHCR
 
